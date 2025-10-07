@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB Editor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Database Editor</h1>
+            <div class="glass-bg"></div>
+        </header>
+
+        <main class="main-content">
+            <!-- Table Management Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="material-icons">storage</i> Table Management</h2>
+                </div>
+                <div class="card-content">
+                    <div class="form-section">
+                        <h3>Create Table</h3>
+                        <form id="create-table-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="table-name">Table Name</label>
+                                <input type="text" id="table-name" placeholder="e.g., users" required>
+                            </div>
+                            <div id="columns-container" class="form-group full-width">
+                                <label>Columns</label>
+                                <div class="column-entry">
+                                    <input type="text" class="column-name" placeholder="Column Name (e.g., id)" required>
+                                    <select class="column-type">
+                                        <option value="integer">Integer (PK if name is 'id')</option>
+                                        <option value="string">String</option>
+                                        <option value="text" selected>Text</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <button type="button" id="add-column-btn" class="btn-secondary">Add Column</button>
+                            </div>
+                            <div class="form-group full-width">
+                                <button type="submit" class="btn-primary">Create Table</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="form-section">
+                        <h3>Delete Table</h3>
+                        <form id="delete-table-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="delete-table-name">Table Name</label>
+                                <input type="text" id="delete-table-name" placeholder="e.g., users" required>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn-danger">Delete Table</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Management Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="material-icons">edit</i> Data Management</h2>
+                </div>
+                <div class="card-content">
+                    <div class="form-section">
+                        <h3>Add Data to Table</h3>
+                        <form id="add-data-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="data-table-name">Table Name</label>
+                                <input type="text" id="data-table-name" placeholder="e.g., items" required>
+                            </div>
+                             <div class="form-group">
+                                <label for="data-json">Data (JSON)</label>
+                                <textarea id="data-json" placeholder='{"name": "New Item", "description": "Details..."}' required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn-primary">Add Data</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Results Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="material-icons">search</i> Search & Results</h2>
+                </div>
+                <div class="card-content">
+                    <div class="form-section">
+                        <h3>Search in Table</h3>
+                        <form id="search-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="search-table-name">Table Name</label>
+                                <input type="text" id="search-table-name" value="items" required>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn-primary">Search</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="results-container" class="results-section">
+                        <h3>Results</h3>
+                        <pre id="results-output" class="glass-bg">No results yet.</pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="snackbar"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

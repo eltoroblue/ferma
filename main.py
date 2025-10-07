@@ -1,13 +1,19 @@
 from fastapi import FastAPI, Depends, HTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from sqlalchemy import MetaData, Table, Column, Integer, String, Text, inspect
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from typing import List, Optional
+import os
 
 from database import engine, SessionLocal, Base
 from models import Item
 
 app = FastAPI()
+
+# Mount static files directory
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 @app.on_event("startup")
 def on_startup():
@@ -38,9 +44,7 @@ class ItemCreate(ItemBase):
 
 class ItemSchema(ItemBase):
     id: int
-
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 
 @app.post("/tables/", status_code=201)
@@ -128,5 +132,5 @@ def delete_item(item_id: int, db: Session = Depends(get_db)):
     return db_item
 
 @app.get("/")
-async def root():
-    return {"message": "Hello World"}
+async def read_index():
+    return FileResponse('static/index.html')
